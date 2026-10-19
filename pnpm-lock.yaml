@@ -26,6 +26,12 @@ importers:
 
   examples/dapp:
     dependencies:
+      '@cosmjs/crypto':
+        specifier: ^0.39.0
+        version: 0.39.0
+      '@cosmjs/proto-signing':
+        specifier: ^0.39.0
+        version: 0.39.0
       '@cosmjs/stargate':
         specifier: ^0.39.0
         version: 0.39.0
@@ -41,6 +47,9 @@ importers:
       '@zunialab/sdk-web':
         specifier: workspace:*
         version: link:../../packages/web
+      cosmjs-types:
+        specifier: ^0.11.0
+        version: 0.11.0
       react:
         specifier: ^19.3.0
         version: 19.3.0

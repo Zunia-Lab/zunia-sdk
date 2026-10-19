@@ -163,6 +163,12 @@ label {
   font-size: 0.9em;
 }
 
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 input {
   font: inherit;
   padding: 0.5rem;
