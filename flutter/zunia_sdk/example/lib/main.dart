@@ -4,6 +4,7 @@
 // phone, or run it on the phone that has Zunia and tap "Open Zunia on this
 // device". Register `zuniaexample://` in the Android manifest and the iOS
 // Info.plist to come back here after approving (see the package README).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:zunia_sdk/zunia_sdk.dart';
 
