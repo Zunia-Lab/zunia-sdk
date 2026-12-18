@@ -1,5 +1,11 @@
 # @zunialab/interchain
 
+## 0.1.3
+
+### Patch Changes
+
+- Published from GitHub Actions through npm trusted publishing, with a provenance attestation that ties the tarball to this repository's release workflow. No code change.
+
 ## 0.1.2
 
 ### Patch Changes

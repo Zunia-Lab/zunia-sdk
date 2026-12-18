@@ -1,5 +1,11 @@
 # @zunialab/sdk-core
 
+## 0.2.1
+
+### Patch Changes
+
+- Published from GitHub Actions through npm trusted publishing, with a provenance attestation that ties the tarball to this repository's release workflow. No code change.
+
 ## 0.2.0
 
 ### Minor Changes
