@@ -50,7 +50,7 @@
     "@cosmjs/amino": "^0.39.0",
     "@cosmjs/proto-signing": "^0.39.0",
     "@cosmjs/stargate": "^0.39.0",
-    "@noble/curves": "^2.4.0",
+    "@noble/curves": "^2.5.0",
     "@noble/hashes": "^2.4.0",
     "@scure/base": "^2.4.0",
     "@types/node": "^26.6.5",
