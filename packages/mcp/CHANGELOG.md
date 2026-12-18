@@ -1,5 +1,17 @@
 # @zunialab/mcp
 
+## 0.1.1
+
+### Patch Changes
+
+- Runs on the current MCP SDK: `@modelcontextprotocol/server` 2.6.0 and `@modelcontextprotocol/node` 2.1.3 (were 2.3.1 and 2.1.1).
+- eb9233a: `get_sdk_packages` no longer lists packages the docs only name in build steps (`@zunialab/ui`, `@zunialab/tokens`) as "not on npm yet": a package outside the published set is listed once it is on npm.
+- 1e945bf: `get_sdk_packages` also reads the Flutter package `zunia_sdk` live from pub.dev (latest version, publish date, Dart and Flutter constraints, install command), and the Flutter integration guide lists it.
+- Updated dependencies [32674f6]
+- Updated dependencies [bd82bd4]
+  - @zunialab/sdk-core@0.2.0
+  - @zunialab/interchain@0.1.2
+
 ## 0.1.0
 
 First release: an MCP server over stdio and Streamable HTTP.
