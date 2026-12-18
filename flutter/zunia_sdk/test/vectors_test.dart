@@ -126,9 +126,12 @@ void main() {
       expect(wallet.open(second).id, 'b');
       expect(wallet.openFresh(first), isNull);
       expect(() => wallet.open(first), throwsA(isA<ZuniaConnectException>()));
+      // Flip one character to a different one; a fixed 'A' left the frame
+      // untouched whenever the ciphertext already had an 'A' there.
+      final flipped = second.c[10] == 'A' ? 'B' : 'A';
       final tampered = SealedFrame(
           n: second.n,
-          c: '${second.c.substring(0, 10)}A${second.c.substring(11)}');
+          c: '${second.c.substring(0, 10)}$flipped${second.c.substring(11)}');
       expect(
           () => wallet.openFresh(tampered),
           throwsA(isA<ZuniaConnectException>()
