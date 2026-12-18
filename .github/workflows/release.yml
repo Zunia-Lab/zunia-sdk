@@ -10,8 +10,9 @@ concurrency:
 
 permissions:
   contents: read
-  # Required for npm provenance. Without this the publish still succeeds but ships no
-  # attestation, so consumers cannot verify where the tarball was built.
+  # Required for npm trusted publishing: npm trades this job's OIDC identity token for a
+  # short-lived publish token, and signs the provenance attestation with it. No npm
+  # token is stored in this repository.
   id-token: write
 
 jobs:
@@ -27,6 +28,11 @@ jobs:
           node-version: 22
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later, and Node 22 ships npm 10. pnpm
+      # publishes each package through the npm on PATH, so this is the one that counts.
+      - name: Use npm 11
+        run: npm install -g npm@11
 
       - run: pnpm install --frozen-lockfile
 
@@ -56,8 +62,11 @@ jobs:
       #
       # --no-git-checks is required because a tag push leaves HEAD detached, which pnpm
       # otherwise rejects as not being on the publish branch.
+      #
+      # Authentication is npm trusted publishing: each package on npmjs.com trusts this
+      # file (Zunia-Lab/zunia-sdk, release.yml), set once per package with
+      # `npm trust github <package> --file release.yml --repo Zunia-Lab/zunia-sdk --allow-publish`.
+      # npm attaches provenance on its own. A package that is not trusted yet fails here
+      # with ENEEDAUTH instead of publishing.
       - name: Publish to npm
         run: pnpm -r publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
