@@ -1551,10 +1551,13 @@ export async function trackRoute(
   }
   const sourcePackets = extractPacketsFromTx(sourceTx);
   const firstHop = hops[0];
+  const wantedSequence = options.sourcePacketSequence;
+  const packetBySequence =
+    wantedSequence !== undefined
+      ? (sourcePackets.find((p) => p.sequence === wantedSequence) ?? null)
+      : null;
   let packet: ExtractedPacket | null =
-    (options.sourcePacketSequence !== undefined
-      ? (sourcePackets.find((p) => p.sequence === options.sourcePacketSequence) ?? null)
-      : null) ??
+    packetBySequence ??
     (firstHop
       ? pickOnwardPacket(
           sourcePackets,
