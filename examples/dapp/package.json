@@ -17,7 +17,7 @@
     "@zunialab/sdk-react": "workspace:*",
     "@zunialab/sdk-web": "workspace:*",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
